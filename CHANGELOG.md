@@ -1,5 +1,5 @@
 ## Unreleased
-- Dev dependencies moved to TypeScript 6.0 (`~6.0.3`). Under TypeScript 6, `module: commonjs` with `moduleResolution` unset resolves as bundler, but ts-jest 29.4 then substitutes node10, which TypeScript 6 deprecates (TS5107) and which ignores `exports` maps. So `test/jest-e2e.json` passes `moduleResolution: bundler` to ts-jest, and the tests resolve imports as `tsc` does. `tsconfig.json` leaves it unset, so `tsc` still builds under TypeScript 5.9, which refuses `bundler` with `commonjs` (TS5095)
+- Dev dependencies moved to TypeScript 6.0 (`~6.0.3`). Under TypeScript 6, `module: commonjs` with `moduleResolution` unset resolves as bundler, but ts-jest 29.4 then substitutes node10, which TypeScript 6 deprecates (TS5107) and which ignores `exports` maps. So `test/jest-e2e.json` passes `moduleResolution: bundler` to ts-jest, whose floor rises to `^29.4.11`, the first release that keeps an explicit bundler on the CommonJS path, and the tests resolve imports as `tsc` does. `tsconfig.json` leaves it unset, so `tsc` still builds under TypeScript 5.9, which refuses `bundler` with `commonjs` (TS5095)
 - Nothing published changes: the package, its peers and its version stay as they are
 
 ## v12.0.0

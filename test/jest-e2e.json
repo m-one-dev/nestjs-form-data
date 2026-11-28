@@ -4,10 +4,6 @@
   "testEnvironment": "node",
   "testRegex": ".e2e-spec.ts$",
   "transform": {
-    // TypeScript 6 resolves `module: commonjs` as bundler when tsconfig.json leaves moduleResolution unset,
-    // but ts-jest 29.4 substitutes node10 then: deprecated in TypeScript 6 (TS5107), and blind to `exports` maps,
-    // so the tests would resolve imports unlike `tsc`. Set here, not in tsconfig.json, so `tsc` still builds
-    // under TypeScript 5.9, which refuses bundler with commonjs (TS5095).
     "^.+\\.(t|j)s$": ["ts-jest", { "tsconfig": { "moduleResolution": "bundler" } }]
   }
 }

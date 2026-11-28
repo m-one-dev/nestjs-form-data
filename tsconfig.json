@@ -2,6 +2,9 @@
   "compilerOptions": {
     "target": "es2017",
     "module": "commonjs",
+    // moduleResolution stays unset: TypeScript 6 implies bundler, and TypeScript 5.9 refuses bundler with commonjs (TS5095).
+    // test/jest-e2e.json passes bundler to ts-jest (29.4.11 or later), which otherwise substitutes node10,
+    // deprecated in TypeScript 6 and blind to `exports` maps.
     "lib": [
       "es2017",
       "es7",
