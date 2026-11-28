@@ -2,8 +2,6 @@
   "compilerOptions": {
     "target": "es2017",
     "module": "commonjs",
-    // Explicit though TypeScript 6 implies it: unset, ts-jest falls back to node10 and every suite fails (backend-workspace ADR 0109).
-    "moduleResolution": "bundler",
     "lib": [
       "es2017",
       "es7",
