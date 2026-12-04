@@ -20,7 +20,8 @@
     "build": "rimraf dist && tsc",
     "build:watch": "rimraf dist && tsc --watch",
     "prepublish": "npm run test:e2e && npm run build",
-    "test:e2e": "tsc -p test/tsconfig.json && vitest run --config test/vitest-e2e.config.ts"
+    "test:e2e": "tsc -p test/tsconfig.json && vitest run --config test/vitest-e2e.config.ts",
+    "test:load": "node test/load-build.cjs"
   },
   "author": "dmitriy-nz",
   "license": "MIT",
@@ -58,7 +59,7 @@
     "class-transformer": "^0.4.0 || ^0.5.1",
     "class-validator": "^0.13.2 || ^0.14.0 || ^0.15.1",
     "reflect-metadata": "^0.1.13 || ^0.2.0",
-    "rxjs": "^6.6.3 || ^7.2.0 || ^7.5.0"
+    "rxjs": "^7.2.0 || ^7.5.0"
   },
   "dependencies": {
     "busboy": "^1.6.0",
@@ -79,6 +80,6 @@
     "file middleware"
   ],
   "engines": {
-    "node": ">=20.19"
+    "node": "^20.19.0 || >=22.12.0"
   }
 }

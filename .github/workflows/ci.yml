@@ -24,4 +24,28 @@ jobs:
 
       - run: npm run build
 
+      - run: npm run test:load
+
       - run: npm run test:e2e
+
+  # The oldest Node of each line engines admits, where require() of the ESM build first works without a flag.
+  # These legs only build and load: the e2e suite runs on 24 and 26, and Vitest 5 does not run on 20.
+  load:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ['20.19.0', '22.12.0']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      # npm ci runs prepublish, and with it the e2e suite, unless scripts are off.
+      - run: npm ci --ignore-scripts
+
+      - run: npm run build
+
+      - run: npm run test:load

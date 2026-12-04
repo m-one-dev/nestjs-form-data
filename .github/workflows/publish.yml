@@ -22,6 +22,8 @@ jobs:
 
       - run: npm run build
 
+      - run: npm run test:load
+
       - run: npm run test:e2e
 
   publish:
