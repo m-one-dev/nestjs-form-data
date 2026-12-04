@@ -1,5 +1,5 @@
-import { FormDataInterceptorConfig } from '../interfaces/FormDataInterceptorConfig';
-import { DEFAULT_CONFIG } from '../config/default.config';
+import { FormDataInterceptorConfig } from '../interfaces/FormDataInterceptorConfig.js';
+import { DEFAULT_CONFIG } from '../config/default.config.js';
 
 export function checkConfig(config: FormDataInterceptorConfig, defaults: FormDataInterceptorConfig = DEFAULT_CONFIG): FormDataInterceptorConfig {
   config = Object.assign({}, config)

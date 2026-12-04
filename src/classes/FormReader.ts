@@ -1,8 +1,8 @@
-import { FormDataInterceptorConfig } from '../interfaces';
+import { FormDataInterceptorConfig } from '../interfaces/index.js';
 import busboy from 'busboy';
-import appendField from '../libs/node-append-field';
+import appendField from '../libs/node-append-field/index.js';
 import { BadRequestException } from '@nestjs/common';
-import { StoredFile } from './storage';
+import { StoredFile } from './storage/index.js';
 import FileType from 'file-type';
 import { Readable as ReadableStream } from 'stream';
 

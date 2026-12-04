@@ -1,16 +1,16 @@
 import { Body, Controller, HttpCode, HttpStatus, Post, UsePipes, ValidationPipe } from '@nestjs/common';
-import { UploadSingleFileDto } from '../dto/UploadSingleFile.dto';
-import { FormDataRequest } from '../../../src/decorators';
-import { UploadArrayFilesDto } from '../dto/UploadArrayFiles.dto';
-import { UploadSingleFileFSStorageDto } from '../dto/UploadSingleFileFSStorage.dto';
-import { FileSystemStoredFile, MemoryStoredFile } from '../../../src';
-import { ExtValidatorDto } from '../dto/ExtValidator.dto';
-import { MimeTypeValidatorDto } from '../dto/MimeTypeValidator.dto';
-import { UploadOptionalFileDto } from '../dto/UploadOptionalFile.dto';
-import { CustomErrorSingleDto } from '../dto/CustomErrorSingle.dto';
-import { CustomErrorArrayDto } from '../dto/CustomErrorArray.dto';
-import { UploadOptionalExposedFieldSingleFileDto } from '../dto/UploadOptionalExposedFieldSingleFile.dto';
-import { UploadOptionalExposedFieldArrayFileDto } from '../dto/UploadOptionalExposedFieldArrayFile.dto';
+import { UploadSingleFileDto } from '../dto/UploadSingleFile.dto.js';
+import { FormDataRequest } from '../../../src/decorators/index.js';
+import { UploadArrayFilesDto } from '../dto/UploadArrayFiles.dto.js';
+import { UploadSingleFileFSStorageDto } from '../dto/UploadSingleFileFSStorage.dto.js';
+import { FileSystemStoredFile, MemoryStoredFile } from '../../../src/index.js';
+import { ExtValidatorDto } from '../dto/ExtValidator.dto.js';
+import { MimeTypeValidatorDto } from '../dto/MimeTypeValidator.dto.js';
+import { UploadOptionalFileDto } from '../dto/UploadOptionalFile.dto.js';
+import { CustomErrorSingleDto } from '../dto/CustomErrorSingle.dto.js';
+import { CustomErrorArrayDto } from '../dto/CustomErrorArray.dto.js';
+import { UploadOptionalExposedFieldSingleFileDto } from '../dto/UploadOptionalExposedFieldSingleFile.dto.js';
+import { UploadOptionalExposedFieldArrayFileDto } from '../dto/UploadOptionalExposedFieldArrayFile.dto.js';
 
 @Controller('')
 export class TestController {

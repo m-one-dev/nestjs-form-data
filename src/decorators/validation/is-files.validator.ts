@@ -1,6 +1,6 @@
 import { ValidationOptions } from 'class-validator';
 import { applyDecorators } from '@nestjs/common';
-import { IsFile } from './is-file.validator';
+import { IsFile } from './is-file.validator.js';
 
 export function IsFiles(validationOptions?: ValidationOptions): PropertyDecorator {
   return applyDecorators(

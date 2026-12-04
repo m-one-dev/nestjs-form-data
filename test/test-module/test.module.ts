@@ -1,8 +1,8 @@
 import { DynamicModule, Module } from '@nestjs/common';
-import { TestController } from './controllers/test.controller';
-import { NestjsFormDataModule } from '../../src';
-import { TestSubmoduleModule } from './modules/test-submodule/test.module';
-import { FormDataInterceptorConfig } from '../../src/interfaces';
+import { TestController } from './controllers/test.controller.js';
+import { NestjsFormDataModule } from '../../src/index.js';
+import { TestSubmoduleModule } from './modules/test-submodule/test.module.js';
+import { FormDataInterceptorConfig } from '../../src/interfaces/index.js';
 
 @Module({
   controllers: [

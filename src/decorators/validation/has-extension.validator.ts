@@ -1,8 +1,8 @@
 import { ValidateBy, ValidationArguments, ValidationOptions } from 'class-validator';
-import { StoredFile } from '../../classes/storage/StoredFile';
-import { isFile } from './is-file.validator';
-import { MetaFieldSource, MetaSource } from '../../interfaces/MetaFieldSource';
-import { toArray } from '../../helpers/toArray';
+import { StoredFile } from '../../classes/storage/StoredFile.js';
+import { isFile } from './is-file.validator.js';
+import { MetaFieldSource, MetaSource } from '../../interfaces/MetaFieldSource.js';
+import { toArray } from '../../helpers/toArray.js';
 
 
 export function HasExtension(allowedExtensions: string[] | string, strictSource?: MetaSource | ValidationOptions, validationOptions?: ValidationOptions): PropertyDecorator {

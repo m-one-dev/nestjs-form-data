@@ -1,6 +1,8 @@
-## Unreleased
-- Dev dependencies moved to TypeScript 6.0 (`~6.0.3`). Under TypeScript 6, `module: commonjs` with `moduleResolution` unset resolves as bundler, but ts-jest 29.4 then substitutes node10, which TypeScript 6 deprecates (TS5107) and which ignores `exports` maps. So `test/jest-e2e.json` passes `moduleResolution: bundler` to ts-jest, whose floor rises to `^29.4.11`, the first release that keeps an explicit bundler on the CommonJS path, and the tests resolve imports as `tsc` does. `tsconfig.json` leaves it unset, so `tsc` still builds under TypeScript 5.9, which refuses `bundler` with `commonjs` (TS5095)
-- Nothing published changes: the package, its peers and its version stay as they are
+## v12.1.0
+- **BREAKING for CommonJS on Node below 20.19**: the package is native ESM only (`"type": "module"`), with an `exports` map serving `.` and `./package.json`. Import it with `import`. A CommonJS consumer can still `require()` it on Node 20.19 or later, which `engines` now asks for. A deep import into `dist/` no longer resolves
+- `tsconfig.json` builds with `module` and `moduleResolution` `nodenext` and `isolatedModules`; relative imports carry `.js`, and an interface named in a decorated signature is imported with `import type`
+- Tests run on Vitest 5 with unplugin-swc instead of Jest and ts-jest; `test:e2e` keeps its name, type-checks the tests with `tsc -p test/tsconfig.json` as ts-jest did, then runs `test/vitest-e2e.config.ts`. `@types/node` rises to `^24.0.0`, the oldest Node CI runs, since Vitest 5's peer range refuses `^20`
+- Dev dependencies moved to TypeScript 6.0 (`~6.0.3`)
 
 ## v12.0.0
 - Published as `@m-one-dev/nestjs-form-data`, M One's fork of upstream

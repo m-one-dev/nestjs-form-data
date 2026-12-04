@@ -1,6 +1,6 @@
-import { FormDataInterceptorConfig } from './FormDataInterceptorConfig';
+import { FormDataInterceptorConfig } from './FormDataInterceptorConfig.js';
 import { ModuleMetadata, Type } from '@nestjs/common';
-import { NestjsFormDataConfigFactory } from './NestjsFormDataConfigFactory';
+import { NestjsFormDataConfigFactory } from './NestjsFormDataConfigFactory.js';
 
 export interface NestjsFormDataAsyncOptions extends Pick<ModuleMetadata, 'imports'> {
   useExisting?: Type<NestjsFormDataConfigFactory>;

@@ -1,6 +1,6 @@
-import { FormDataInterceptorConfig } from '../interfaces/FormDataInterceptorConfig';
+import { FormDataInterceptorConfig } from '../interfaces/FormDataInterceptorConfig.js';
 import { applyDecorators, SetMetadata, UseInterceptors } from '@nestjs/common';
-import { FormDataInterceptor } from '../interceptors/FormData.interceptor';
+import { FormDataInterceptor } from '../interceptors/FormData.interceptor.js';
 
 
 export const FORM_DATA_REQUEST_METADATA_KEY: Symbol = Symbol();

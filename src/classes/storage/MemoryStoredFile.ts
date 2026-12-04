@@ -1,8 +1,8 @@
-import { StoredFile } from './StoredFile';
+import { StoredFile } from './StoredFile.js';
 import concat from 'concat-stream';
-import { FormDataInterceptorConfig } from '../../interfaces/FormDataInterceptorConfig';
+import { FormDataInterceptorConfig } from '../../interfaces/FormDataInterceptorConfig.js';
 import { Readable as ReadableStream } from 'stream';
-import { ParticleStoredFile } from '../../interfaces/ParticleStoredFile';
+import { ParticleStoredFile } from '../../interfaces/ParticleStoredFile.js';
 import { Buffer } from 'buffer';
 import { plainToClass } from 'class-transformer';
 

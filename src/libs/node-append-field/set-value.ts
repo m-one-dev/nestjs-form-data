@@ -1,4 +1,4 @@
-import { StoredFile } from '../../classes/storage';
+import { StoredFile } from '../../classes/storage/index.js';
 
 function valueType (value) {
   if (value === undefined) return 'undefined'

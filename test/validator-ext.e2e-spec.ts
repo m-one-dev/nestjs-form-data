@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { NestFastifyApplication } from '@nestjs/platform-fastify';
 import * as request from 'supertest';
 import path from 'path';
-import { createTestModule } from './helpers/create-test-module';
+import { createTestModule } from './helpers/create-test-module.js';
 
 describe('Express - Extension validator', () => {
   let app: INestApplication;
@@ -15,7 +15,7 @@ describe('Express - Extension validator', () => {
     return request
       .default(app.getHttpServer())
       .post('/ext-validator')
-      .attach('file', path.resolve(__dirname, 'test-files', 'img.webp'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'img.webp'))
       .expect(200);
   });
 
@@ -23,7 +23,7 @@ describe('Express - Extension validator', () => {
     return request
       .default(app.getHttpServer())
       .post('/ext-validator')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(400)
       .expect({
         statusCode: 400,
@@ -38,7 +38,7 @@ describe('Express - Extension validator', () => {
       .post('/ext-validator')
       .attach(
         'strictContentType',
-        path.resolve(__dirname, 'test-files', 'file.txt'),
+        path.resolve(import.meta.dirname, 'test-files', 'file.txt'),
       )
       .expect(200)
       .expect({
@@ -54,7 +54,7 @@ describe('Express - Extension validator', () => {
       .post('/ext-validator')
       .attach(
         'strictMagicNumber',
-        path.resolve(__dirname, 'test-files', 'file.txt'),
+        path.resolve(import.meta.dirname, 'test-files', 'file.txt'),
       )
       .expect(400)
       .expect({
@@ -78,7 +78,7 @@ describe('Fastify - Extension validator', () => {
     return request
       .default(app.getHttpServer())
       .post('/ext-validator')
-      .attach('file', path.resolve(__dirname, 'test-files', 'img.webp'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'img.webp'))
       .expect(200);
   });
 
@@ -86,7 +86,7 @@ describe('Fastify - Extension validator', () => {
     return request
       .default(app.getHttpServer())
       .post('/ext-validator')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(400)
       .expect({
         statusCode: 400,
@@ -101,7 +101,7 @@ describe('Fastify - Extension validator', () => {
       .post('/ext-validator')
       .attach(
         'strictContentType',
-        path.resolve(__dirname, 'test-files', 'file.txt'),
+        path.resolve(import.meta.dirname, 'test-files', 'file.txt'),
       )
       .expect(200)
       .expect({
@@ -117,7 +117,7 @@ describe('Fastify - Extension validator', () => {
       .post('/ext-validator')
       .attach(
         'strictMagicNumber',
-        path.resolve(__dirname, 'test-files', 'file.txt'),
+        path.resolve(import.meta.dirname, 'test-files', 'file.txt'),
       )
       .expect(400)
       .expect({

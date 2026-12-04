@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { NestFastifyApplication } from '@nestjs/platform-fastify';
 import * as request from 'supertest';
 import path from 'path';
-import { createTestModule } from './helpers/create-test-module';
+import { createTestModule } from './helpers/create-test-module.js';
 
 describe('Express - Mime-type validator', () => {
   let app: INestApplication;
@@ -15,7 +15,7 @@ describe('Express - Mime-type validator', () => {
     return request
       .default(app.getHttpServer())
       .post('/mime-validator')
-      .attach('file', path.resolve(__dirname, 'test-files', 'img.webp'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'img.webp'))
       .expect(200);
   });
 
@@ -23,7 +23,7 @@ describe('Express - Mime-type validator', () => {
     return request
       .default(app.getHttpServer())
       .post('/mime-validator')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(400)
       .expect({
         statusCode: 400,
@@ -36,7 +36,7 @@ describe('Express - Mime-type validator', () => {
     return request
       .default(app.getHttpServer())
       .post('/mime-validator')
-      .attach('filePartial', path.resolve(__dirname, 'test-files', 'img.webp'))
+      .attach('filePartial', path.resolve(import.meta.dirname, 'test-files', 'img.webp'))
       .expect(200);
   });
 
@@ -44,7 +44,7 @@ describe('Express - Mime-type validator', () => {
     return request
       .default(app.getHttpServer())
       .post('/mime-validator')
-      .attach('filePartial', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('filePartial', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(400)
       .expect({
         statusCode: 400,
@@ -57,7 +57,7 @@ describe('Express - Mime-type validator', () => {
     return request
       .default(app.getHttpServer())
       .post('/mime-validator')
-      .attach('fileRegex', path.resolve(__dirname, 'test-files', 'img.webp'))
+      .attach('fileRegex', path.resolve(import.meta.dirname, 'test-files', 'img.webp'))
       .expect(200);
   });
 
@@ -65,7 +65,7 @@ describe('Express - Mime-type validator', () => {
     return request
       .default(app.getHttpServer())
       .post('/mime-validator')
-      .attach('fileRegex', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('fileRegex', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(400)
       .expect({
         statusCode: 400,
@@ -80,7 +80,7 @@ describe('Express - Mime-type validator', () => {
       .post('/mime-validator')
       .attach(
         'strictContentType',
-        path.resolve(__dirname, 'test-files', 'file.txt'),
+        path.resolve(import.meta.dirname, 'test-files', 'file.txt'),
       )
       .expect(200)
       .expect({
@@ -96,7 +96,7 @@ describe('Express - Mime-type validator', () => {
       .post('/mime-validator')
       .attach(
         'strictMagicNumber',
-        path.resolve(__dirname, 'test-files', 'file.txt'),
+        path.resolve(import.meta.dirname, 'test-files', 'file.txt'),
       )
       .expect(400)
       .expect({
@@ -109,7 +109,7 @@ describe('Express - Mime-type validator', () => {
   // it('[valid] Mime of svg', () => {
   //   return request.default(app.getHttpServer())
   //     .post('/mime-validator')
-  //     .attach('any', path.resolve(__dirname, 'test-files', 'ua.svg'))
+  //     .attach('any', path.resolve(import.meta.dirname, 'test-files', 'ua.svg'))
   //     .expect(200)
   //     .expect({
   //       statusCode: 400,
@@ -132,7 +132,7 @@ describe('Fastify - Mime-type validator', () => {
     return request
       .default(app.getHttpServer())
       .post('/mime-validator')
-      .attach('file', path.resolve(__dirname, 'test-files', 'img.webp'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'img.webp'))
       .expect(200);
   });
 
@@ -140,7 +140,7 @@ describe('Fastify - Mime-type validator', () => {
     return request
       .default(app.getHttpServer())
       .post('/mime-validator')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(400)
       .expect({
         statusCode: 400,
@@ -153,7 +153,7 @@ describe('Fastify - Mime-type validator', () => {
     return request
       .default(app.getHttpServer())
       .post('/mime-validator')
-      .attach('filePartial', path.resolve(__dirname, 'test-files', 'img.webp'))
+      .attach('filePartial', path.resolve(import.meta.dirname, 'test-files', 'img.webp'))
       .expect(200);
   });
 
@@ -161,7 +161,7 @@ describe('Fastify - Mime-type validator', () => {
     return request
       .default(app.getHttpServer())
       .post('/mime-validator')
-      .attach('filePartial', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('filePartial', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(400)
       .expect({
         statusCode: 400,
@@ -174,7 +174,7 @@ describe('Fastify - Mime-type validator', () => {
     return request
       .default(app.getHttpServer())
       .post('/mime-validator')
-      .attach('fileRegex', path.resolve(__dirname, 'test-files', 'img.webp'))
+      .attach('fileRegex', path.resolve(import.meta.dirname, 'test-files', 'img.webp'))
       .expect(200);
   });
 
@@ -182,7 +182,7 @@ describe('Fastify - Mime-type validator', () => {
     return request
       .default(app.getHttpServer())
       .post('/mime-validator')
-      .attach('fileRegex', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('fileRegex', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(400)
       .expect({
         statusCode: 400,
@@ -197,7 +197,7 @@ describe('Fastify - Mime-type validator', () => {
       .post('/mime-validator')
       .attach(
         'strictContentType',
-        path.resolve(__dirname, 'test-files', 'file.txt'),
+        path.resolve(import.meta.dirname, 'test-files', 'file.txt'),
       )
       .expect(200)
       .expect({
@@ -213,7 +213,7 @@ describe('Fastify - Mime-type validator', () => {
       .post('/mime-validator')
       .attach(
         'strictMagicNumber',
-        path.resolve(__dirname, 'test-files', 'file.txt'),
+        path.resolve(import.meta.dirname, 'test-files', 'file.txt'),
       )
       .expect(400)
       .expect({
@@ -226,7 +226,7 @@ describe('Fastify - Mime-type validator', () => {
   // it('[valid] Mime of svg', () => {
   //   return request.default(app.getHttpServer())
   //     .post('/mime-validator')
-  //     .attach('any', path.resolve(__dirname, 'test-files', 'ua.svg'))
+  //     .attach('any', path.resolve(import.meta.dirname, 'test-files', 'ua.svg'))
   //     .expect(200)
   //     .expect({
   //       statusCode: 400,

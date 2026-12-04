@@ -1,3 +1,3 @@
-export * from './FileSystemStoredFile';
-export * from './MemoryStoredFile';
-export * from './StoredFile';
+export * from './FileSystemStoredFile.js';
+export * from './MemoryStoredFile.js';
+export * from './StoredFile.js';

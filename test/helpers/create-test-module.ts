@@ -1,11 +1,11 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { INestApplication, ValidationPipe, type ValidationPipeOptions } from '@nestjs/common';
+import multipart from '@fastify/multipart';
 import {
   FastifyAdapter,
   NestFastifyApplication,
 } from '@nestjs/platform-fastify';
-import { TestModule } from '../test-module/test.module';
-import { ValidationPipeOptions } from '@nestjs/common/pipes/validation.pipe';
+import { TestModule } from '../test-module/test.module.js';
 
 export async function createTestModule(
   config: any = {}, validationPipeOptions: ValidationPipeOptions = {
@@ -25,7 +25,7 @@ export async function createTestModule(
       new FastifyAdapter(),
     );
 
-    (app as NestFastifyApplication).register(require('@fastify/multipart'));
+    (app as NestFastifyApplication).register(multipart);
   } else {
     app = moduleFixture.createNestApplication();
   }

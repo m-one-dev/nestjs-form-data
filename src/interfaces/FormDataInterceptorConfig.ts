@@ -1,4 +1,4 @@
-import { StoredFile } from '../classes/storage';
+import { StoredFile } from '../classes/storage/index.js';
 import { Type } from '@nestjs/common';
 
 export interface FormDataInterceptorConfig {

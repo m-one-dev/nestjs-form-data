@@ -1,5 +1,5 @@
-import { HasMimeType, IsFile, MaxFileSize, MinFileSize } from '../../../src/decorators';
-import { FileSystemStoredFile } from '../../../src/classes/storage';
+import { HasMimeType, IsFile, MaxFileSize, MinFileSize } from '../../../src/decorators/index.js';
+import { FileSystemStoredFile } from '../../../src/classes/storage/index.js';
 import { ValidationArguments } from 'class-validator';
 
 

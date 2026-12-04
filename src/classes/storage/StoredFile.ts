@@ -1,7 +1,7 @@
-import { ParticleStoredFile } from '../../interfaces/ParticleStoredFile';
-import { FormDataInterceptorConfig, MetaFieldSource, MetaSource } from '../../interfaces';
+import { ParticleStoredFile } from '../../interfaces/ParticleStoredFile.js';
+import { FormDataInterceptorConfig, MetaFieldSource, MetaSource } from '../../interfaces/index.js';
 import { Readable as ReadableStream } from 'stream';
-import { FileTypeResult } from 'file-type/core';
+import type { FileTypeResult } from 'file-type';
 import path from 'path';
 
 export abstract class StoredFile implements ParticleStoredFile {

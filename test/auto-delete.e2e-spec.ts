@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { NestFastifyApplication } from '@nestjs/platform-fastify';
 import request from 'supertest';
 import path from 'path';
-import { createTestModule } from './helpers/create-test-module';
+import { createTestModule } from './helpers/create-test-module.js';
 import * as fs from 'fs';
 
 describe('Express - Auto delete', () => {
@@ -23,7 +23,7 @@ describe('Express - Auto delete', () => {
   it('Delete after success upload (cleanupAfterSuccessHandle: true)', () => {
     return request(app.getHttpServer())
       .post('/auto-delete-single-file')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(200)
       .expect((res: any) => {
         expect(typeof res.body.path).toBe('string');
@@ -34,7 +34,7 @@ describe('Express - Auto delete', () => {
   it('Delete after success upload (cleanupAfterSuccessHandle: false)', () => {
     return request(appCleanupAfterSuccessHandleDisabled.getHttpServer())
       .post('/auto-delete-single-file')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(200)
       .expect((res: any) => {
         expect(typeof res.body.path).toBe('string');
@@ -45,7 +45,7 @@ describe('Express - Auto delete', () => {
   it('Delete after failed upload (cleanupAfterFailedHandle:true, class validation)', () => {
     return request(app.getHttpServer())
       .post('/auto-delete-single-file')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file-large.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file-large.txt'))
       .expect(400)
       .expect((res: any) => {
         expect(typeof res.body.message[0]).toBe('string');
@@ -56,7 +56,7 @@ describe('Express - Auto delete', () => {
   it('Delete after failed upload (cleanupAfterFailedHandle:true, class validation)', () => {
     return request(appCleanupAfterFailedHandle.getHttpServer())
       .post('/auto-delete-single-file')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file-large.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file-large.txt'))
       .expect(400)
       .expect((res: any) => {
         expect(typeof res.body.message[0]).toBe('string');
@@ -89,7 +89,7 @@ describe('Fastify - Auto delete', () => {
   it('Delete after success upload (cleanupAfterSuccessHandle: true)', () => {
     return request(app.getHttpServer())
       .post('/auto-delete-single-file')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(200)
       .expect((res: any) => {
         expect(typeof res.body.path).toBe('string');
@@ -100,7 +100,7 @@ describe('Fastify - Auto delete', () => {
   it('Delete after success upload (cleanupAfterSuccessHandle: false)', () => {
     return request(appCleanupAfterSuccessHandleDisabled.getHttpServer())
       .post('/auto-delete-single-file')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(200)
       .expect((res: any) => {
         expect(typeof res.body.path).toBe('string');
@@ -111,7 +111,7 @@ describe('Fastify - Auto delete', () => {
   it('Delete after failed upload (cleanupAfterFailedHandle:true, class validation)', () => {
     return request(app.getHttpServer())
       .post('/auto-delete-single-file')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file-large.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file-large.txt'))
       .expect(400)
       .expect((res: any) => {
         expect(typeof res.body.message[0]).toBe('string');
@@ -122,7 +122,7 @@ describe('Fastify - Auto delete', () => {
   it('Delete after failed upload (cleanupAfterFailedHandle:true, class validation)', () => {
     return request(appCleanupAfterFailedHandle.getHttpServer())
       .post('/auto-delete-single-file')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file-large.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file-large.txt'))
       .expect(400)
       .expect((res: any) => {
         expect(typeof res.body.message[0]).toBe('string');
