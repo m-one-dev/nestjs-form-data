@@ -22,6 +22,8 @@ jobs:
 
       - run: npm run build
 
+      - run: npm run test:load
+
       - run: npm run test:e2e
 
   publish:
@@ -66,4 +68,5 @@ jobs:
 
       - run: npm run build
 
-      - run: npm publish --access public --provenance
+      # No package script runs where the token can be minted: the test job ran the suite, and the step above built dist.
+      - run: npm publish --ignore-scripts --access public --provenance

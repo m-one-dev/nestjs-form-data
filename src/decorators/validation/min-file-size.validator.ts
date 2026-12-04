@@ -1,6 +1,6 @@
 import { ValidateBy, ValidationArguments, ValidationOptions } from 'class-validator';
-import { StoredFile } from '../../classes/storage/StoredFile';
-import { isFile } from './is-file.validator';
+import { StoredFile } from '../../classes/storage/StoredFile.js';
+import { isFile } from './is-file.validator.js';
 
 export function MinFileSize(minSizeBytes: number, validationOptions?: ValidationOptions) {
 

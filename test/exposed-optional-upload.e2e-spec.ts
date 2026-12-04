@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { NestFastifyApplication } from '@nestjs/platform-fastify';
 import * as request from 'supertest';
-import { createTestModule } from './helpers/create-test-module';
+import { createTestModule } from './helpers/create-test-module.js';
 
 
 // https://github.com/dmitriy-nz/nestjs-form-data/issues/55

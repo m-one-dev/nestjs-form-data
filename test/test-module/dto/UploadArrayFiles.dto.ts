@@ -1,5 +1,5 @@
-import { MemoryStoredFile } from '../../../src/classes/storage';
-import { HasMimeType, IsFiles, MaxFileSize, MinFileSize } from '../../../src/decorators';
+import { MemoryStoredFile } from '../../../src/classes/storage/index.js';
+import { HasMimeType, IsFiles, MaxFileSize, MinFileSize } from '../../../src/decorators/index.js';
 
 export class UploadArrayFilesDto {
 

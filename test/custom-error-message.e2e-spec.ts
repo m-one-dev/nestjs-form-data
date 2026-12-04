@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { NestFastifyApplication } from '@nestjs/platform-fastify';
 import * as request from 'supertest';
 import path from 'path';
-import { createTestModule } from './helpers/create-test-module';
+import { createTestModule } from './helpers/create-test-module.js';
 
 describe('Express - Array files uploads', () => {
   let app: INestApplication;
@@ -15,7 +15,7 @@ describe('Express - Array files uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/custom-error-single')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(200)
       .expect({ filename: 'file.txt' });
   });
@@ -36,8 +36,8 @@ describe('Express - Array files uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/custom-error-array')
-      .attach('files', path.resolve(__dirname, 'test-files', 'file.txt'))
-      .attach('files', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('files', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
+      .attach('files', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(200)
       .expect([{ filename: 'file.txt' }, { filename: 'file.txt' }]);
   });
@@ -68,7 +68,7 @@ describe('Fastify - Array files uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/custom-error-single')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(200)
       .expect({ filename: 'file.txt' });
   });
@@ -89,8 +89,8 @@ describe('Fastify - Array files uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/custom-error-array')
-      .attach('files', path.resolve(__dirname, 'test-files', 'file.txt'))
-      .attach('files', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('files', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
+      .attach('files', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(200)
       .expect([{ filename: 'file.txt' }, { filename: 'file.txt' }]);
   });

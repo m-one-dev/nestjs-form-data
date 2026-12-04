@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { NestFastifyApplication } from '@nestjs/platform-fastify';
 import * as request from 'supertest';
 import path from 'path';
-import { createTestModule } from './helpers/create-test-module';
+import { createTestModule } from './helpers/create-test-module.js';
 
 describe('Express - Single file uploads', () => {
   let app: INestApplication;
@@ -15,7 +15,7 @@ describe('Express - Single file uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/single-file')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(200)
       .expect({ filename: 'file.txt', mimetype: 'text/plain' });
   });
@@ -24,8 +24,8 @@ describe('Express - Single file uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/single-file')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file.txt'))
-      .attach('file', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(400);
   });
 
@@ -33,7 +33,7 @@ describe('Express - Single file uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/single-file')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file.csv'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file.csv'))
       .expect(400);
   });
 
@@ -41,7 +41,7 @@ describe('Express - Single file uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/single-file')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file-large.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file-large.txt'))
       .expect(400);
   });
 
@@ -49,7 +49,7 @@ describe('Express - Single file uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/single-file')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file-small.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file-small.txt'))
       .expect(400);
   });
 
@@ -78,7 +78,7 @@ describe('Fastify - Single file uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/single-file')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(200)
       .expect({ filename: 'file.txt', mimetype: 'text/plain' });
   });
@@ -87,7 +87,7 @@ describe('Fastify - Single file uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/single-file')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file.csv'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file.csv'))
       .expect(400);
   });
 
@@ -95,7 +95,7 @@ describe('Fastify - Single file uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/single-file')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file-large.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file-large.txt'))
       .expect(400);
   });
 
@@ -103,7 +103,7 @@ describe('Fastify - Single file uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/single-file')
-      .attach('file', path.resolve(__dirname, 'test-files', 'file-small.txt'))
+      .attach('file', path.resolve(import.meta.dirname, 'test-files', 'file-small.txt'))
       .expect(400);
   });
 

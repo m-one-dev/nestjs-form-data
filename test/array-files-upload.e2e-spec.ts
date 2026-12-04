@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { NestFastifyApplication } from '@nestjs/platform-fastify';
 import * as request from 'supertest';
 import path from 'path';
-import { createTestModule } from './helpers/create-test-module';
+import { createTestModule } from './helpers/create-test-module.js';
 
 describe('Express - Array files uploads', () => {
   let app: INestApplication;
@@ -15,8 +15,8 @@ describe('Express - Array files uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/array-files')
-      .attach('files', path.resolve(__dirname, 'test-files', 'file.txt'))
-      .attach('files', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('files', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
+      .attach('files', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(200)
       .expect([
         { filename: 'file.txt', mimetype: 'text/plain' },
@@ -28,7 +28,7 @@ describe('Express - Array files uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/array-files')
-      .attach('files', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('files', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(200)
       .expect([{ filename: 'file.txt', mimetype: 'text/plain' }]);
   });
@@ -37,8 +37,8 @@ describe('Express - Array files uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/array-files')
-      .attach('files[]', path.resolve(__dirname, 'test-files', 'file.txt'))
-      .attach('files[]', path.resolve(__dirname, 'test-files', 'file.csv'))
+      .attach('files[]', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
+      .attach('files[]', path.resolve(import.meta.dirname, 'test-files', 'file.csv'))
       .expect(400);
   });
 
@@ -46,10 +46,10 @@ describe('Express - Array files uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/array-files')
-      .attach('files[]', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('files[]', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .attach(
         'files[]',
-        path.resolve(__dirname, 'test-files', 'file-large.txt'),
+        path.resolve(import.meta.dirname, 'test-files', 'file-large.txt'),
       )
       .expect(400);
   });
@@ -58,10 +58,10 @@ describe('Express - Array files uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/array-files')
-      .attach('files[]', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('files[]', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .attach(
         'files[]',
-        path.resolve(__dirname, 'test-files', 'file-small.txt'),
+        path.resolve(import.meta.dirname, 'test-files', 'file-small.txt'),
       )
       .expect(400);
   });
@@ -80,8 +80,8 @@ describe('Fastify - Array files uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/array-files')
-      .attach('files', path.resolve(__dirname, 'test-files', 'file.txt'))
-      .attach('files', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('files', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
+      .attach('files', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(200)
       .expect([
         { filename: 'file.txt', mimetype: 'text/plain' },
@@ -93,7 +93,7 @@ describe('Fastify - Array files uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/array-files')
-      .attach('files', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('files', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .expect(200)
       .expect([{ filename: 'file.txt', mimetype: 'text/plain' }]);
   });
@@ -102,8 +102,8 @@ describe('Fastify - Array files uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/array-files')
-      .attach('files[]', path.resolve(__dirname, 'test-files', 'file.txt'))
-      .attach('files[]', path.resolve(__dirname, 'test-files', 'file.csv'))
+      .attach('files[]', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
+      .attach('files[]', path.resolve(import.meta.dirname, 'test-files', 'file.csv'))
       .expect(400);
   });
 
@@ -111,10 +111,10 @@ describe('Fastify - Array files uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/array-files')
-      .attach('files[]', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('files[]', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .attach(
         'files[]',
-        path.resolve(__dirname, 'test-files', 'file-large.txt'),
+        path.resolve(import.meta.dirname, 'test-files', 'file-large.txt'),
       )
       .expect(400);
   });
@@ -123,10 +123,10 @@ describe('Fastify - Array files uploads', () => {
     return request
       .default(app.getHttpServer())
       .post('/array-files')
-      .attach('files[]', path.resolve(__dirname, 'test-files', 'file.txt'))
+      .attach('files[]', path.resolve(import.meta.dirname, 'test-files', 'file.txt'))
       .attach(
         'files[]',
-        path.resolve(__dirname, 'test-files', 'file-small.txt'),
+        path.resolve(import.meta.dirname, 'test-files', 'file-small.txt'),
       )
       .expect(400);
   });

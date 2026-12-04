@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { TestSubmoduleController } from './controllers/test-submodule.controller';
+import { TestSubmoduleController } from './controllers/test-submodule.controller.js';
 
 @Module({
   controllers: [

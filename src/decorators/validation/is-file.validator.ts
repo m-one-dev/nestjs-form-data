@@ -1,5 +1,5 @@
 import { IsArray, ValidateBy, ValidationArguments, ValidationOptions } from 'class-validator';
-import { StoredFile } from '../../classes/storage/StoredFile';
+import { StoredFile } from '../../classes/storage/StoredFile.js';
 import { applyDecorators } from '@nestjs/common';
 import { Transform, TransformFnParams } from 'class-transformer';
 

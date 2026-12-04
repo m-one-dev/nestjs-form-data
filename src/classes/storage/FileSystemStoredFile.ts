@@ -1,11 +1,11 @@
-import { StoredFile } from './StoredFile';
+import { StoredFile } from './StoredFile.js';
 import mkdirp from 'mkdirp';
 import path, { ParsedPath } from 'path';
 import * as fs from 'fs';
-import { FormDataInterceptorConfig } from '../../interfaces/FormDataInterceptorConfig';
+import { FormDataInterceptorConfig } from '../../interfaces/FormDataInterceptorConfig.js';
 import { uid } from 'uid';
 import { Readable as ReadableStream } from 'stream';
-import { ParticleStoredFile } from '../../interfaces/ParticleStoredFile';
+import { ParticleStoredFile } from '../../interfaces/ParticleStoredFile.js';
 import { plainToClass } from 'class-transformer';
 
 export class FileSystemStoredFile extends StoredFile {

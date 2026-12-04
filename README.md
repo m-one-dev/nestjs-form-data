@@ -1,4 +1,4 @@
-> **This is M One's fork of [nvxdm/nestjs-form-data](https://github.com/nvxdm/nestjs-form-data), published as [`@m-one-dev/nestjs-form-data`](https://www.npmjs.com/package/@m-one-dev/nestjs-form-data).** It adds NestJS 12 support and will be retired once upstream releases its own. Install and import `@m-one-dev/nestjs-form-data` where this README says `nestjs-form-data`.
+> **This is M One's fork of [nvxdm/nestjs-form-data](https://github.com/nvxdm/nestjs-form-data), published as [`@m-one-dev/nestjs-form-data`](https://www.npmjs.com/package/@m-one-dev/nestjs-form-data).** It adds NestJS 12 support, ships as native ESM (a CommonJS consumer can still `require()` it on Node 20.19 or later in the 20 line, or 22.12 or later), and will be retired once upstream releases its own. Install and import `@m-one-dev/nestjs-form-data` where this README says `nestjs-form-data`.
 
 [![npm version](https://img.shields.io/npm/v/@m-one-dev/nestjs-form-data.svg)](https://www.npmjs.com/package/@m-one-dev/nestjs-form-data)
 [![CI](https://github.com/m-one-dev/nestjs-form-data/actions/workflows/ci.yml/badge.svg)](https://github.com/m-one-dev/nestjs-form-data/actions/workflows/ci.yml)

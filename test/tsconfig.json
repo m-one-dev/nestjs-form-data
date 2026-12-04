@@ -1,0 +1,12 @@
+{
+  // Type-checks the tests before Vitest runs them, as ts-jest did: swc only strips types.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    // Our tests and src are checked; dependencies' declarations (unplugin's optional bundler types) are not.
+    "skipLibCheck": true,
+    "rootDir": "..",
+    "types": ["node", "vitest/globals"]
+  },
+  "include": ["**/*.ts", "../src"]
+}

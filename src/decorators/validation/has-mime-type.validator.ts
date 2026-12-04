@@ -1,8 +1,8 @@
 import { ValidateBy, ValidationArguments, ValidationOptions } from 'class-validator';
-import { StoredFile } from '../../classes/storage/StoredFile';
-import { isFile } from './is-file.validator';
-import { toArray } from '../../helpers/toArray';
-import { MetaFieldSource, MetaSource } from '../../interfaces/MetaFieldSource';
+import { StoredFile } from '../../classes/storage/StoredFile.js';
+import { isFile } from './is-file.validator.js';
+import { toArray } from '../../helpers/toArray.js';
+import { MetaFieldSource, MetaSource } from '../../interfaces/MetaFieldSource.js';
 
 
 export type AllowedMimeTypes = Array<AllowedMimeType>

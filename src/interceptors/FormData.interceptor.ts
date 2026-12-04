@@ -6,13 +6,12 @@ import {
   NestInterceptor,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { FORM_DATA_REQUEST_METADATA_KEY } from '../decorators/form-data';
-import { FormDataInterceptorConfig } from '../interfaces/FormDataInterceptorConfig';
-import { FormReader } from '../classes/FormReader';
-import { catchError, from, mergeMap, Observable, of, tap, throwError } from 'rxjs';
-import { map } from 'rxjs/operators';
-import { GLOBAL_CONFIG_INJECT_TOKEN } from '../config/global-config-inject-token.config';
-import { checkConfig } from '../helpers/check-config';
+import { FORM_DATA_REQUEST_METADATA_KEY } from '../decorators/form-data.js';
+import type { FormDataInterceptorConfig } from '../interfaces/FormDataInterceptorConfig.js';
+import { FormReader } from '../classes/FormReader.js';
+import { catchError, from, map, mergeMap, Observable, of, tap, throwError } from 'rxjs';
+import { GLOBAL_CONFIG_INJECT_TOKEN } from '../config/global-config-inject-token.config.js';
+import { checkConfig } from '../helpers/check-config.js';
 import { is } from 'type-is';
 
 @Injectable()

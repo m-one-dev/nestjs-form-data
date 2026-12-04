@@ -1,6 +1,6 @@
 import { Body, Controller, HttpCode, HttpStatus, Post, UsePipes, ValidationPipe } from '@nestjs/common';
-import { UploadSingleFileDto } from '../../../dto/UploadSingleFile.dto';
-import { FormDataRequest } from '../../../../../src/decorators';
+import { UploadSingleFileDto } from '../../../dto/UploadSingleFile.dto.js';
+import { FormDataRequest } from '../../../../../src/decorators/index.js';
 
 @Controller('/submodule')
 export class TestSubmoduleController {

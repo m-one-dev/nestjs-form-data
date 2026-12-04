@@ -1,6 +1,11 @@
-## Unreleased
-- Dev dependencies moved to TypeScript 6.0 (`~6.0.3`). Under TypeScript 6, `module: commonjs` with `moduleResolution` unset resolves as bundler, but ts-jest 29.4 then substitutes node10, which TypeScript 6 deprecates (TS5107) and which ignores `exports` maps. So `test/jest-e2e.json` passes `moduleResolution: bundler` to ts-jest, whose floor rises to `^29.4.11`, the first release that keeps an explicit bundler on the CommonJS path, and the tests resolve imports as `tsc` does. `tsconfig.json` leaves it unset, so `tsc` still builds under TypeScript 5.9, which refuses `bundler` with `commonjs` (TS5095)
-- Nothing published changes: the package, its peers and its version stay as they are
+## v12.1.0
+- **BREAKING for CommonJS consumers on older Node lines**: the package is native ESM only (`"type": "module"`), with an `exports` map serving `.` and `./package.json`. Import it with `import`. A CommonJS consumer can still `require()` it on Node 20.19 or later in the 20 line, or on 22.12 or later, which `engines` (`^20.19.0 || >=22.12.0`) now asks for: below 20.19, on 21.x and on 22.0–22.11 the `require()` throws `ERR_REQUIRE_ESM`. TypeScript 6.0 refuses the import in a CommonJS file compiled with `module` `node16` or `node18` (TS1479); `node20`, `nodenext` and `commonjs` accept it. A deep import into `dist/` no longer resolves
+- The `rxjs` peer range drops `^6.6.3`, with which the package never loaded: the interceptor imports its operators from the `rxjs` root, which exports them from rxjs 7.2 on. `map` comes from the root too, no longer from `rxjs/operators`. The `@nestjs/common` and `@nestjs/core` peer ranges drop `^7.0.0`, since Nest 7's own rxjs peer is `^6.0.0`
+- `prepublish` becomes `prepublishOnly`, so a publish by hand runs the e2e suite and builds `dist` first, and `npm ci` no longer runs them. `publish.yml` publishes with `--ignore-scripts`: its test job runs the suite without the trusted-publishing token, and its publish job builds before it publishes
+- CI loads the build by its name with `require()` and `import()` (`npm run test:load`) on Node 20.19.0 and 22.12.0, the floors `engines` names, and on 24 and 26 before the e2e suite
+- `tsconfig.json` builds with `module` and `moduleResolution` `nodenext` and `isolatedModules`; relative imports carry `.js`, and an interface named in a decorated signature is imported with `import type`
+- Tests run on Vitest 5 with unplugin-swc instead of Jest and ts-jest; `test:e2e` keeps its name, type-checks the tests with `tsc -p test/tsconfig.json` as ts-jest did, then runs `test/vitest-e2e.config.ts`. `@types/node` rises to `^24.0.0`, the oldest Node the e2e suite runs on, since Vitest 5's peer range refuses `^20`
+- Dev dependencies moved to TypeScript 6.0 (`~6.0.3`)
 
 ## v12.0.0
 - Published as `@m-one-dev/nestjs-form-data`, M One's fork of upstream

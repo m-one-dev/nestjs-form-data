@@ -1,5 +1,5 @@
-import { FormDataInterceptorConfig } from '../interfaces/FormDataInterceptorConfig';
-import { MemoryStoredFile } from '../classes/storage/MemoryStoredFile';
+import { FormDataInterceptorConfig } from '../interfaces/FormDataInterceptorConfig.js';
+import { MemoryStoredFile } from '../classes/storage/MemoryStoredFile.js';
 
 export const DEFAULT_CONFIG: FormDataInterceptorConfig = {
   storage: MemoryStoredFile,

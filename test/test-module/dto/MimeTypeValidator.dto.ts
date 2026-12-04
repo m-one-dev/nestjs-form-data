@@ -1,6 +1,6 @@
-import { MemoryStoredFile } from '../../../src/classes/storage';
-import { IsFile, HasMimeType, IsFiles } from '../../../src/decorators';
-import { MetaSource } from '../../../src/interfaces/MetaFieldSource';
+import { MemoryStoredFile } from '../../../src/classes/storage/index.js';
+import { IsFile, HasMimeType, IsFiles } from '../../../src/decorators/index.js';
+import { MetaSource } from '../../../src/interfaces/MetaFieldSource.js';
 import { IsOptional } from 'class-validator';
 
 export class MimeTypeValidatorDto {

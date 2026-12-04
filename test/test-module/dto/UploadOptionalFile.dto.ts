@@ -1,5 +1,5 @@
-import { MemoryStoredFile } from '../../../src/classes/storage';
-import { HasMimeType, IsFile, MaxFileSize, MinFileSize } from '../../../src/decorators';
+import { MemoryStoredFile } from '../../../src/classes/storage/index.js';
+import { HasMimeType, IsFile, MaxFileSize, MinFileSize } from '../../../src/decorators/index.js';
 import { IsOptional } from 'class-validator';
 
 export class UploadOptionalFileDto {
